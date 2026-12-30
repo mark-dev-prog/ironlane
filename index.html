@@ -46,7 +46,7 @@ const SHOP = {
   --light:#E7E8EA;   /* light grey: text on dark */
   --wine:#3B0F13; --ember:#5A1418; --smoke:#2A2123; --panel:#1A1314;
   --line:rgba(255,225,225,.16); --mute:#B8AEAF; --mute-d:#B8AEAF;
-  --pad:clamp(20px,4.5vw,72px); --gap:clamp(76px,9vw,136px);
+  --pad:clamp(20px,4.5vw,72px); --gap:clamp(32px,3.6vw,56px);
   --wide:"wdth" 122; --ease:cubic-bezier(.2,.75,.2,1);
   color-scheme:dark;
 }
@@ -329,7 +329,7 @@ textarea{min-height:130px;resize:vertical}input:focus,select:focus,textarea:focu
 @media(max-width:980px){.crew{grid-template-columns:1fr 1fr}}@media(max-width:520px){.crew{grid-template-columns:1fr}.crew .ph{aspect-ratio:5/4}}
 
 /* ---------- Closing call + footer ---------- */
-.close{position:relative;overflow:hidden;background:var(--black);padding-block:clamp(110px,16vw,230px) clamp(56px,7vw,100px)}
+.close{position:relative;overflow:hidden;background:var(--black);padding-block:clamp(72px,9vw,136px) clamp(40px,4.5vw,68px)}
 .close>.ph{position:absolute;inset:0}.close::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--black) 3%,transparent 40%),linear-gradient(180deg,var(--black),transparent 34%),linear-gradient(90deg,rgba(30,8,11,.93),rgba(34,9,12,.66) 45%,rgba(20,8,10,.3))}
 .close .wrap{position:relative;z-index:1}
 .close .wrap{display:flex;flex-wrap:wrap;gap:32px 60px;align-items:end;justify-content:space-between}
@@ -347,6 +347,7 @@ textarea{min-height:130px;resize:vertical}input:focus,select:focus,textarea:focu
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 /* ==================== Finish: glass panels, reveals and section details ==================== */
 .glass{position:relative;background:linear-gradient(155deg,rgba(255,232,232,.105),rgba(255,232,232,.025) 62%),rgba(24,15,17,.72);box-shadow:inset 0 0 0 1px var(--line),0 40px 90px -40px #000}
+.ans.glass{position:sticky}@media(max-width:820px){.ans.glass{position:relative;top:0}} /* .glass would otherwise push the panel down over the next section */
 .glass::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,84,78,.2),transparent 70%)}
 @media(hover:hover){.glass:hover::before{opacity:1}}
 .glass>*{position:relative}
@@ -398,10 +399,10 @@ textarea{min-height:130px;resize:vertical}input:focus,select:focus,textarea:focu
 /* visit: your car drives the road */
 .road{counter-reset:s}.road .driver{position:absolute;left:0;top:-70px;width:150px;height:104px;overflow:hidden;counter-increment:none;transform:translateX(calc(var(--p,1)*(min(100vw,1480px) - var(--pad)*2 - 150px)));z-index:2}.road .driver::before{display:none}
 .driver img{position:absolute;width:172px;height:172px;left:-11px;top:-64px}.cutout{-webkit-mask-size:100% 100%;mask-size:100% 100%}
-.road{padding-top:64px;margin-top:clamp(96px,10vw,140px)}.road::before,.road::after{top:22px}
+.road{padding-top:64px;margin-top:clamp(76px,6vw,92px)}.road::before,.road::after{top:22px}
 .road li:not(.driver){opacity:calc(.35 + .65*var(--on,1));transition:opacity .4s}
 @media(max-width:900px){.road .driver{display:none}.road{margin-top:44px;padding-top:0}.road::before,.road::after{top:0}}
-.year,.board{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.4vw,20px);margin-top:clamp(48px,6vw,90px)}.year li,.board>div{padding:clamp(22px,2vw,32px)}.year p{color:var(--mute);margin-top:10px}
+.year,.board{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.4vw,20px);margin-top:clamp(28px,3.4vw,52px)}.year li,.board>div{padding:clamp(22px,2vw,32px)}.year p{color:var(--mute);margin-top:10px}
 .board{grid-template-columns:repeat(3,1fr)}.board h3{font-size:clamp(1.5rem,2.4vw,2.2rem);font-variation-settings:var(--wide);padding-bottom:16px;margin-bottom:8px;border-bottom:4px solid var(--red)}.board>div:nth-child(2) h3{border-color:#8F4347}.board>div:nth-child(3) h3{border-color:#574649}.board p{padding:11px 0;border-bottom:1px solid var(--line)}.board p:last-child{border:0}
 @media(max-width:1020px){.year{grid-template-columns:1fr 1fr}}@media(max-width:620px){.year,.board{grid-template-columns:1fr}}
 /* photo drift inside its frame */
@@ -442,31 +443,22 @@ summary{transition:padding .35s var(--ease)}@media(hover:hover){summary:hover{pa
 @media(max-width:820px){.open.plain .wrap{padding-top:108px}}
 @media(max-width:480px){.dial .read{margin:-108px 0 64px}}
 
-/* ---------- FAQs opening: a dark bay and an inspection light ---------- */
-@property --r{syntax:"<length>";inherits:true;initial-value:300px}
-@property --on{syntax:"<number>";inherits:true;initial-value:0}
-.ask{position:relative;overflow:hidden;min-height:min(100svh,960px);display:flex;align-items:center;background:radial-gradient(55% 60% at 0 30%,rgba(98,22,28,.5),rgba(56,14,18,.24) 50%,transparent)}
-.ask .wrap{position:relative;z-index:1;width:100%;padding-block:130px 64px}
-.ask h1{max-width:8em;font-size:clamp(2.35rem,5vw,4.8rem)}.ask .lede{margin-top:22px;max-width:22em}
-.ask .search{max-width:480px;margin-top:32px}.ask .search input{min-height:64px;padding-inline:22px;font-size:1.15rem;background:rgba(20,11,13,.78)}
-.hint{color:var(--mute);margin-top:22px;font-size:.98rem}
-.hits{max-width:480px;min-height:236px;margin-top:6px}
-.hits li{border-bottom:1px solid var(--line)}
-.hits button{display:flex;gap:16px;align-items:center;justify-content:space-between;width:100%;min-height:58px;padding:10px 0;background:none;border:0;text-align:left;font-weight:640;line-height:1.35}
-.hits button::after{content:"";flex:none;width:9px;height:14px;background:var(--red);transform:skewX(-18deg) scaleY(.0);transition:transform .3s var(--ease)}
-.hits button:focus-visible::after{transform:skewX(-18deg)}
-@media(hover:hover){.hits button:hover::after{transform:skewX(-18deg)}}
+/* ---------- FAQs opening: search on the left, live answers on the right ---------- */
+.ask{position:relative;overflow:hidden;background:var(--black)}
+.ask>.ph{position:absolute;inset:0;background:none}.ask>.ph img{filter:brightness(.8) saturate(.75)}
+.ask::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--black),transparent 45%),linear-gradient(180deg,rgba(9,6,7,.85),transparent 30%),linear-gradient(90deg,var(--black) 20%,rgba(26,9,12,.72) 52%,rgba(20,8,10,.35))}
+.ask .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,110px);align-items:center;padding-block:clamp(128px,11vw,172px) clamp(48px,5vw,80px)}
+.ask h1{max-width:8em;font-size:clamp(2.35rem,5.2vw,5rem)}.ask .lede{margin-top:22px;max-width:27em}
+.ask .search{max-width:600px;margin-top:32px}.ask .search input{min-height:68px;padding:12px 22px 12px 58px;font-size:1.15rem;background:rgba(20,11,13,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF7B75' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") 20px 50%/24px no-repeat}
+.ask .glass{padding:clamp(22px,2.4vw,36px);background-color:rgba(24,15,17,.9)}
+.hint{padding-bottom:16px;border-bottom:3px solid var(--red);font-weight:640;font-size:1.17rem;line-height:1.3}
+.hits{min-height:276px}
+.hits li+li{border-top:1px solid var(--line)}
+.hits button{display:flex;gap:16px;align-items:center;justify-content:space-between;width:100%;min-height:68px;padding:12px 0;background:none;border:0;text-align:left;font-weight:600;font-size:1.08rem;line-height:1.35;transition:padding .35s var(--ease)}
+.hits button::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--red);border-width:3px 3px 0 0;transform:rotate(45deg)}
+@media(hover:hover){.hits button:hover{padding-left:12px}}
 .hits mark{background:none;color:var(--red-soft)}
-.lamp{--s:max(80vw,980px);--px:78.5%;--py:69%;--lx:60%;--ly:66%;position:absolute;inset:0;transition:--r .9s var(--ease),--on .7s var(--ease);--r:clamp(210px,21vw,330px)}
-.lamp img{position:absolute;width:var(--s);height:var(--s);max-width:none;left:calc(var(--px) - var(--s)*.6);top:calc(var(--py) - var(--s)*.665)}
-.lamp .dim{filter:brightness(.2) saturate(.75)}
-.lit{position:absolute;inset:0;-webkit-mask:radial-gradient(circle var(--r) at var(--lx) var(--ly),#000 18%,rgba(0,0,0,.5) 58%,transparent);mask:radial-gradient(circle var(--r) at var(--lx) var(--ly),#000 18%,rgba(0,0,0,.5) 58%,transparent)}
-.lamp::before{content:"";position:absolute;inset:0;background:radial-gradient(circle calc(var(--r)*1.7) at var(--lx) var(--ly),rgba(255,226,220,.17),rgba(150,60,60,.07) 55%,transparent)}
-.lamp i{position:absolute;inset:0;opacity:var(--on);mix-blend-mode:screen;background:radial-gradient(calc(var(--s)*.21) calc(var(--s)*.1) at var(--px) var(--py),rgba(226,238,255,.8),rgba(150,185,255,.34) 40%,transparent)}
-.lamp::after{content:"";position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(transparent,var(--black))}
-.ask:has(#fq:focus) .lamp,.ask.beams .lamp,.still .lamp{--r:1500px;--on:1}
-@media(max-width:900px){.ask{display:block;min-height:0}.ask .wrap{padding-block:0}.ask .search,.hits,.ask h1{max-width:none}.hits{min-height:0}
-  .lamp{position:relative;height:min(74vw,520px);margin-top:-8px;--s:min(122vw,860px);--px:60%;--py:60%;--r:44vw}.lamp .dim{filter:brightness(.34) saturate(.8)}}
+@media(max-width:900px){.ask .wrap{grid-template-columns:1fr;gap:28px;padding-block:108px 40px}.ask .search{max-width:none}.hits{min-height:0}}
 @media(max-width:480px){.arrive .acts{gap:10px}.arrive .btn{padding:10px 13px;font-size:1.02rem;flex:1 0 auto;white-space:nowrap}}
 
 /* ---------- Contact opening: the shop door rolls up ---------- */
@@ -709,11 +701,11 @@ summary{transition:padding .35s var(--ease)}@media(hover:hover){summary:hover{pa
 <!-- ==================== PAGE: FAQS  (link: #faqs) ==================== -->
 <div class="page" id="p-faqs" data-page="faqs">
 <section class="ask" id="ask" data-tone>
-<div class="lamp" aria-hidden="true"><img class="cutout dim" data-photo="car" alt=""><div class="lit"><img class="cutout" data-photo="car" alt=""></div><i></i></div>
-<div class="wrap"><h1>Questions we hear at the counter</h1><p class="lede">Straight answers, the same ones you’d get in person. If yours isn’t here, call <a class="link" href="tel:+18135550142" data-shop="phone">(813) 555-0142</a>.</p>
-<div class="search"><label for="fq">What do you want to know?</label><input id="fq" type="search" placeholder="Try “brakes” or “warranty”" autocomplete="off" enterkeyhint="search"></div>
-<p class="hint" id="fhint" role="status">Common questions</p><ul class="hits" id="fhits"></ul></div></section>
-<section class="band plainglow" data-tone style="padding-top:clamp(48px,6vw,88px)"><div class="wrap two"><nav aria-label="Question topics"><h3>Topics</h3><div class="toc"><button type="button" data-to="faq-booking-and-drop-off">Booking and drop-off <small>5</small></button><button type="button" data-to="faq-prices-and-payment">Prices and payment <small>4</small></button><button type="button" data-to="faq-brakes-oil-and-tires">Brakes, oil and tires <small>5</small></button><button type="button" data-to="faq-warning-lights-ac-and-overheating">Warning lights, AC and overheating <small>5</small></button><button type="button" data-to="faq-warranty">Warranty <small>3</small></button></div></nav>
+<div class="ph fit" style="--x:50;--y:45" aria-hidden="true"><img src="engine.jpg" decoding="async" alt="" width="6000" height="4000"></div>
+<div class="wrap"><div><h1>Questions we hear at the counter</h1><p class="lede">Straight answers, the same ones you’d get in person. If yours isn’t here, call <a class="link" href="tel:+18135550142" data-shop="phone">(813) 555-0142</a>.</p>
+<div class="search"><label for="fq">What do you want to know?</label><input id="fq" type="search" placeholder="Try “brakes” or “warranty”" autocomplete="off" enterkeyhint="search"></div></div>
+<div class="glass"><p class="hint" id="fhint" role="status">Common questions</p><ul class="hits" id="fhits"></ul></div></div></section>
+<section class="band plainglow" data-tone><div class="wrap two"><nav aria-label="Question topics"><h3>Topics</h3><div class="toc"><button type="button" data-to="faq-booking-and-drop-off">Booking and drop-off <small>5</small></button><button type="button" data-to="faq-prices-and-payment">Prices and payment <small>4</small></button><button type="button" data-to="faq-brakes-oil-and-tires">Brakes, oil and tires <small>5</small></button><button type="button" data-to="faq-warning-lights-ac-and-overheating">Warning lights, AC and overheating <small>5</small></button><button type="button" data-to="faq-warranty">Warranty <small>3</small></button></div></nav>
 <div class="faqs" id="faqlist"><section id="faq-booking-and-drop-off"><h2>Booking and drop-off</h2><details><summary>Do I need an appointment?</summary><p>For most jobs, yes, and we can usually see you within two working days. If the car isn’t safe to drive, call first thing. We hold a bay open every morning for exactly that.</p></details>
 <details><summary>Can I wait while you work on it?</summary><p>An oil change takes about 45 minutes and there’s coffee, Wi-Fi and a desk by the window. For anything longer than two hours, we’ll run you home or to work if you’re within eight miles.</p></details>
 <details><summary>Can I leave the car the night before?</summary><p>Yes. Park in any marked space out front, put the key in an envelope from the box by the door, and drop it through the slot. We’ll text you when we’ve got it.</p></details>
@@ -827,7 +819,7 @@ function swap(k) {
   $$('.nav a').forEach(a => a.hash === '#' + k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('.drop').classList.toggle('cur', !!$('.drop [aria-current]'));
   scrollTo({ top: 0, behavior: 'instant' }); lastY = 0; head.classList.remove('up');
-  measure(); watch(); frame(true); if (k === 'faqs' && root.classList.contains('ready')) sweep();
+  measure(); watch(); frame(true);
 }
 async function show(k, focus = true) {
   menu(false); target = k;
@@ -1056,7 +1048,7 @@ function answer(d) { // clear the search, open the answer and bring it into view
 function search() {
   const q = fq.value.trim().toLowerCase(), name = d => $('summary', d).textContent, found = [];
   $$('#faqlist section').forEach(s => { let n = 0; $$('details', s).forEach(d => { const hit = !q || d.textContent.toLowerCase().includes(q); d.hidden = !hit; if (hit) { n++; found.push(d); } }); s.hidden = !n; });
-  $('#fnone').hidden = !!found.length; $('#ask').classList.toggle('beams', !!q);
+  $('#fnone').hidden = !!found.length;
   if (q) found.sort((a, b) => name(b).toLowerCase().includes(q) - name(a).toLowerCase().includes(q)); // questions that use the word come first
   hint.textContent = !q ? 'Common questions' : !found.length ? `Nothing matches that. Try a shorter word, or call ${SHOP.phone}.` : `${found.length} ${found.length === 1 ? 'answer' : 'answers'}${found.length > 4 ? ', best matches first' : ''}`;
   hits.replaceChildren(...(q ? found.slice(0, 4) : first4).map(d => { const li = document.createElement('li'), b = document.createElement('button'), t = document.createElement('span'), n = name(d), at = q ? n.toLowerCase().indexOf(q) : -1; b.type = 'button';
@@ -1067,17 +1059,7 @@ fq.oninput = search; search();
 fq.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); if (fq.value.trim()) $('button', hits)?.click(); } };
 $$('[data-to]').forEach(b => b.onclick = () => { fq.value = ''; search(); $('#' + b.dataset.to).scrollIntoView({ behavior: still ? 'instant' : 'smooth' }); });
 
-/* The inspection light: follows the mouse, or your scrolling on a touch screen */
-const lamp0 = $('.lamp'); let sweep = () => {};
-if (!still) {
-  let x = 0, y = 0, tx = 0, ty = 0, on = 0; const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
-  const step = () => { x += (tx - x) * .085; y += (ty - y) * .085; lamp0.style.setProperty('--lx', x + 'px'); lamp0.style.setProperty('--ly', y + 'px'); on = Math.abs(tx - x) + Math.abs(ty - y) > .4 ? requestAnimationFrame(step) : 0; };
-  const aim = (a, b) => { tx = a; ty = b; if (!on) on = requestAnimationFrame(step); };
-  sweep = () => { const r = lamp0.getBoundingClientRect(); x = r.width * (fine ? .5 : .1); y = r.height * .5; aim(r.width * (fine ? .77 : .56), r.height * (fine ? .66 : .58)); };
-  if (fine) $('#ask').addEventListener('pointermove', e => { const r = lamp0.getBoundingClientRect(); aim(e.clientX - r.left, e.clientY - r.top); }, { passive: true });
-  else addEventListener('scroll', () => { if (current !== 'faqs') return; const r = lamp0.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) aim(r.width * mix(.2, .82, clamp((innerHeight - r.top) / (innerHeight * .9))), r.height * .58); }, { passive: true });
-}
-gaugeDone.then(() => { root.classList.add('ready'); if (current === 'faqs') sweep(); });
+gaugeDone.then(() => { root.classList.add('ready'); });
 
 /* ---------- Booking form ---------- */
 const form = $('#book'), done = $('#done'), iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
